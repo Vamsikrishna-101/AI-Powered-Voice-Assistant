@@ -4,6 +4,8 @@
 
 A Django web app that takes voice or typed commands and replies on screen and aloud.
 
+![Screenshot](docs/screenshot.png)
+
 ## How it works
 ```mermaid
 flowchart LR
@@ -39,3 +41,6 @@ set YOUTUBE_API_KEY=your_key
 set GOOGLE_API_KEY=your_gemini_key
 python manage.py runserver
 ```
+
+## Quick start on Windows
+Double-click `run.bat`.
