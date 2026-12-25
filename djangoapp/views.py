@@ -5018,11 +5018,20 @@ from urllib3.util.retry import Retry
 from bs4 import BeautifulSoup
 import geocoder
 import googlemaps
-import pywhatkit
+try:
+    import pywhatkit
+except BaseException:  # desktop features are Windows only
+    pywhatkit = None
 import pyjokes
-from AppOpener import run
+try:
+    from AppOpener import run
+except BaseException:  # desktop features are Windows only
+    run = None
 import audioop
-import pyautogui
+try:
+    import pyautogui
+except BaseException:  # desktop features are Windows only
+    pyautogui = None
 import random
 import re
 import webbrowser
@@ -5469,7 +5478,7 @@ def recognize_speech(request):
         recognizer = sr.Recognizer()
         sample_rate = 16000
 
-        with sr.Microphone(device_index=7, sample_rate=sample_rate) as source:
+        with sr.Microphone(sample_rate=sample_rate) as source:
             print("🎤 Adjusting for ambient noise...")
             recognizer.adjust_for_ambient_noise(source, duration=1.5)
 

@@ -276,3 +276,6 @@ CACHES = {
 }
 # Lets Google check the website restriction on the YouTube API key
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+
+# Keep sessions in memory, so no database setup is needed
+SESSION_ENGINE = "django.contrib.sessions.backends.cache"
