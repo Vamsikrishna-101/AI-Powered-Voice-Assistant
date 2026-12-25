@@ -15,3 +15,6 @@ numpy<2
 fuzzywuzzy
 faster-whisper
 python-dotenv
+langchain-core
+langchain-google-genai
+langgraph

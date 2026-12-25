@@ -5615,7 +5615,9 @@ def processInput(request):
             response_text = get_live_cricket_score()
         else:
             rando = random.randint(1, 10)
-            response_text = myfun(user_input, rando)
+            if not request.session.session_key:
+                request.session.create()
+            response_text = myfun(user_input, rando, request.session.session_key)
 
         logger.debug(f"Returning response: {response_text}")
         return JsonResponse({"response": response_text})
@@ -5628,7 +5630,7 @@ def home(request):
     logger.debug("Rendering home page")
     return render(request, "index.html", {'YOUTUBE_API_KEY': os.getenv('YOUTUBE_API_KEY', '')})
 
-def myfun(cmd1, rando):
+def myfun(cmd1, rando, thread_id="default"):
     """Handle various commands with online/offline support"""
     cmd = " ".join(cmd1.lower().strip().split())
     logger.info(f"Processing command: '{cmd}'")
@@ -5880,6 +5882,9 @@ def myfun(cmd1, rando):
         return "Sorry, I have no authority to access your secret information :("
 
     try:
+        if os.getenv('GOOGLE_API_KEY'):
+            from djangoapp.agent import ask_agent
+            return ask_agent(cmd1, thread_id)
         result = dynamic_search(cmd)
         logger.debug(f"Dynamic search response: {result}")
         return result
