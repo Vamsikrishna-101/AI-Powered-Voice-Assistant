@@ -1,0 +1,17 @@
+Django==4.2
+requests
+beautifulsoup4
+geocoder
+googlemaps
+pywhatkit
+pyjokes
+AppOpener
+PyAutoGUI
+wikipedia
+selenium
+webdriver-manager
+SpeechRecognition
+numpy<2
+fuzzywuzzy
+faster-whisper
+python-dotenv

@@ -10,7 +10,6 @@
 # # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # # SECURITY WARNING: keep the secret key used in production secret!
-# SECRET_KEY = 'django-insecure-75qen5i8mvy(tsdd@ka!5i%gyrlb98or$b7#$jonr#9+03*&p$'
 
 # # SECURITY WARNING: don't run with debug turned on in production!
 # DEBUG = True
@@ -159,7 +158,7 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-75qen5i8mvy(tsdd@ka!5i%gyrlb98or$b7#$jonr#9+03*&p$'
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY') or os.urandom(50).hex()
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True

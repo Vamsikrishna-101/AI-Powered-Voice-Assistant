@@ -98,7 +98,7 @@
 
 
 
-# GOOGLE_MAPS_API_KEY = "AIzaSyBK3AgwMmvv6lhxEzIvqYGlZT2NyeEZwyg"
+# GOOGLE_MAPS_API_KEY = "YOUR_API_KEY"
 
 # def navigate(destination):
 #     try:
@@ -5626,7 +5626,7 @@ def processInput(request):
 def home(request):
     """Render the home page"""
     logger.debug("Rendering home page")
-    return render(request, "index.html")
+    return render(request, "index.html", {'YOUTUBE_API_KEY': os.getenv('YOUTUBE_API_KEY', '')})
 
 def myfun(cmd1, rando):
     """Handle various commands with online/offline support"""

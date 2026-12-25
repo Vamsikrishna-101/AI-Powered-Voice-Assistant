@@ -128,7 +128,7 @@
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 <script>
   let recognition;
-  const YOUTUBE_API_KEY = "AIzaSyD5uEv_uz6JsyQgITfGLnLT5u3yR5nFPAw";
+  const YOUTUBE_API_KEY = "{{ YOUTUBE_API_KEY|escapejs }}";
 
   $(document).ready(function () {
     if ('webkitSpeechRecognition' in window) {
@@ -268,7 +268,7 @@
 <script>
   let isListening = false;
   let isOffline = !navigator.onLine;
-  const YOUTUBE_API_KEY = "AIzaSyD5uEv_uz6JsyQgITfGLnLT5u3yR5nFPAw";
+  const YOUTUBE_API_KEY = "{{ YOUTUBE_API_KEY|escapejs }}";
 
   window.addEventListener('offline', () => {
     isOffline = true;
