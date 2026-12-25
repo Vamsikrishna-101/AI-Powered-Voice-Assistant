@@ -274,3 +274,5 @@ CACHES = {
         'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
     }
 }
+# Lets Google check the website restriction on the YouTube API key
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
